@@ -278,12 +278,77 @@ body {
     font-size: 0.9rem;
 }
 
-/* ======================= RESPONSIVE DESIGN ======================= */
+/* ======================= RESPONSIVE DESIGN (UPDATED) ======================= */
+
+/* For tablets and smaller devices (less than 768px wide) */
 @media (max-width: 768px) {
-    .hero-title { font-size: 2.5rem; }
-    .hero-subtitle { font-size: 1.2rem; }
-    .footer-content { grid-template-columns: 1fr; }
-    .map-container { order: -1; } /* Puts map on top on mobile */
+    .hero-title {
+        font-size: 2.8rem; /* Make title smaller */
+    }
+
+    .hero-subtitle {
+        font-size: 1.3rem; /* Make subtitle smaller */
+    }
+
+    /* FIX 1: Make the hero buttons stack vertically */
+    .hero-buttons {
+        flex-direction: column; /* Stack buttons on top of each other */
+        align-items: center; /* Center them */
+        gap: 15px; /* Add space between the stacked buttons */
+    }
+
+    .hero-buttons .btn {
+        width: 250px; /* Give them a consistent width */
+        margin: 0; /* Remove horizontal margins */
+    }
+
+    /* Stack the footer content */
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+
+    .map-container {
+        order: -1; /* Puts map on top on mobile */
+    }
+    
+    /* FIX 2: Make the Google Map responsive */
+    .map-container iframe {
+        width: 100%; /* Force map to fit the container width */
+        height: 350px; /* Adjust height for mobile view */
+    }
+}
+
+
+/* For small phones (less than 480px wide) */
+@media (max-width: 480px) {
+    .section-title {
+        font-size: 2rem; /* Make section titles even smaller */
+    }
+
+    .hero-title {
+        font-size: 2.2rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.1rem;
+        padding: 0 10px; /* Add a little space on the sides */
+    }
+    
+    /* FIX 3: Make the Chatbot window fit perfectly */
+    #chat-window {
+        width: 100%;      /* Take full screen width */
+        height: 100%;     /* Take full screen height */
+        bottom: 0;        /* Stick to the bottom */
+        right: 0;         /* Stick to the right */
+        border-radius: 0; /* Remove rounded corners for full-screen */
+    }
+}
+
+
+/* ======================= ANIMATIONS ======================= */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 /* ======================= ANIMATIONS ======================= */

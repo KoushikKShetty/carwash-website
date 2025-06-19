@@ -68,6 +68,12 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
+    // ===============================================
+    // 3. AUTOMATIC COPYRIGHT YEAR (MOVED HERE)
+    // ===============================================
+    // Find the span and set its text to the current year
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
     // =================================================================
     // --- CHATBOT BRAIN: EXPANDED KEYWORD MATCHING (THE NEW PART) ---
     // =================================================================
@@ -145,3 +151,4 @@ document.addEventListener('DOMContentLoaded', function() {
         return "I'm sorry, I don't have information on that. You can try asking about 'services', 'hours', or 'location'. For any other questions, please give us a call at <a href='tel:+917349711886'>+91 7349711886</a>.";
     }
 });
+
