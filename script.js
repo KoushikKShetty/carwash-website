@@ -118,31 +118,29 @@ document.addEventListener('DOMContentLoaded', function() {
         const text = input.toLowerCase().trim();
 
         // -- Group 1: Specific Service Questions --
-        if (text.includes('foam wash') || text.includes('foamwash')) {
-            return "Our <b>Foam Wash</b> uses a thick, pH-neutral foam that clings to your car, safely lifting dirt and grime away. This method minimizes the risk of scratches for a superior, gentle clean.";
+        // (Silence coating and A/C are checked before the generic "coating"/underbody rule.)
+        if (text.includes('silence') || text.includes('noise') || text.includes('sound')) {
+            return "Our <b>Silence Coating</b> is a sound-deadening layer applied to the underbody and wheel arches. It cuts road and tyre noise for a noticeably quieter ride.";
         }
-        if (text.includes('diesel wash') || text.includes('engine wash')) {
-            return "The <b>Diesel Wash</b> is a powerful, specialized service designed to degrease and thoroughly clean engine bays and other areas with tough, oily residue.";
+        if (/\ba\/?c\b/.test(text) || text.includes('air con') || text.includes('aircon') || text.includes('cooling') || text.includes('smell')) {
+            return "Our <b>A/C Cleaning Foam</b> service clears dust, germs and bad smells from the A/C vents and cooling coil, so the air comes out fresh and cool.";
         }
-        if (text.includes('underbody') || text.includes('under body') || text.includes('coating') || text.includes('rust protection')) {
-            return "Our <b>Underbody Coating</b> service applies a durable, protective layer to your car's chassis. It's highly recommended to prevent rust and corrosion from road salt and moisture, extending the life of your vehicle.";
+        if (text.includes('interior') || text.includes('inside') || text.includes('seat') || text.includes('carpet') || text.includes('cabin')) {
+            return "Our <b>Interior Cleaning Foam</b> deep-cleans seats, carpets, roof lining and the dashboard, lifting dirt and stains and leaving the cabin fresh.";
         }
-        if (text.includes('all vehicle') || text.includes('bike') || text.includes('auto') || text.includes('motorcycle') || text.includes('two wheeler')) {
-            return "Yes, we wash all types of vehicles! From motorcycles and scooters to auto-rickshaws and cars, we give every vehicle a sparkling finish.";
+        if (text.includes('polish') || text.includes('wax') || text.includes('shine') || text.includes('swirl') || text.includes('scratch')) {
+            return "Our <b>Body Polish</b> removes dullness and light swirl marks and brings back a deep, glossy shine to your car's paint.";
         }
-        if (text.includes('interior') || text.includes('inside') || text.includes('vacuum')) {
-            return "While our main focus is the exterior wash, we do offer basic interior vacuuming and dashboard cleaning. For detailed pricing, please ask one of our staff members when you arrive.";
+        if (text.includes('underbody') || text.includes('under body') || text.includes('coating') || text.includes('rust')) {
+            return "Our <b>Underbody Coating</b> applies a durable, protective layer to your car's chassis. It's highly recommended to prevent rust and corrosion from moisture and road grime, extending the life of your vehicle.";
         }
-        if (text.includes('wax') || text.includes('polish') || text.includes('detailing')) {
-            return "We offer polishing services to give your car an extra layer of shine and protection. Please call us or visit us for a quote on detailing packages!";
-        }
-        
+
         // -- Group 2: General Service & Price Questions --
         if (text.includes('service') || text.includes('options') || text.includes('package')) {
-            return "We offer several professional services: <br><b>• Foam Wash</b><br><b>• Diesel Wash</b><br><b>• Underbody Coating</b><br><b>• All Vehicle Wash</b><br><br>You can ask me for details on any of these!";
+            return "We offer these services: <br><b>• Interior Cleaning Foam</b><br><b>• Body Polish</b><br><b>• Underbody Coating</b><br><b>• Silence Coating</b><br><b>• A/C Cleaning Foam</b><br><br>You can ask me for details on any of these!";
         }
         if (text.includes('price') || text.includes('cost') || text.includes('how much') || text.includes('rates')) {
-            return "Our prices are very competitive! A standard car foam wash starts at a great price. For a precise quote based on your vehicle and the services you need (like Underbody Coating), it's best to call us at <a href='tel:+917349711886'>+91 7349711886</a> or visit us directly.";
+            return "Our prices are very competitive! For a precise quote based on your vehicle and the services you need (like Body Polish or Underbody Coating), it's best to call us at <a href='tel:+917349711886'>+91 7349711886</a> or visit us directly.";
         }
 
         // -- Group 3: Operational Questions --
@@ -181,7 +179,7 @@ document.addEventListener('DOMContentLoaded', function() {
             return "Thank you for visiting! Have a great day.";
         }
         if (text.includes('help') || text.includes('command')) {
-            return "You can ask me about: <br>• 'services' or 'foam wash'<br>• 'price' or 'cost'<br>• 'hours' or 'timings'<br>• 'location' or 'address'<br>• 'payment methods'<br>• 'how long does a wash take?'";
+            return "You can ask me about: <br>• 'services', 'polish', 'silence coating' or 'A/C cleaning'<br>• 'price' or 'cost'<br>• 'hours' or 'timings'<br>• 'location' or 'address'<br>• 'payment methods'<br>• 'how long does a wash take?'";
         }
 
         // --- Fallback for unknown questions ---
