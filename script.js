@@ -13,6 +13,43 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // ===============================================
+    // 1b. Owner Section: scroll reveal + 3D tilt
+    // ===============================================
+    const ownerSection = document.getElementById('owner');
+    const ownerPhoto = document.querySelector('.owner-photo');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (ownerSection && 'IntersectionObserver' in window && !reduceMotion) {
+        ownerSection.classList.add('reveal-ready');
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                ownerSection.classList.add('in-view');
+                observer.disconnect();
+                // Once the entrance has played, drop the reveal classes so
+                // hover effects (button lift) run without the stagger delays.
+                setTimeout(() => ownerSection.classList.remove('reveal-ready', 'in-view'), 1800);
+            });
+        }, { threshold: 0.25 });
+        revealObserver.observe(ownerSection);
+    }
+
+    if (ownerPhoto && !reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        const maxTilt = 10; // degrees
+        ownerPhoto.addEventListener('mousemove', (e) => {
+            const rect = ownerPhoto.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            ownerPhoto.style.setProperty('--rx', `${(x * maxTilt * 2).toFixed(2)}deg`);
+            ownerPhoto.style.setProperty('--ry', `${(-y * maxTilt * 2).toFixed(2)}deg`);
+        });
+        ownerPhoto.addEventListener('mouseleave', () => {
+            ownerPhoto.style.setProperty('--rx', '0deg');
+            ownerPhoto.style.setProperty('--ry', '0deg');
+        });
+    }
+
+    // ===============================================
     // 2. New & Improved Chatbot Logic
     // ===============================================
     const chatBubble = document.getElementById('chat-bubble');
